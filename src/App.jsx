@@ -23,15 +23,15 @@ import {
 } from "./data/posts";
 import "./App.css";
 
-const THEME_KEY = "letters_social_theme_v1";
+const THEME_KEY = "letters_social_theme_v2";
 const PROFILE_KEY = "letters_social_profile_v1";
 
 function loadInitialTheme() {
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    return saved === "dark" ? "dark" : "light";
+    return saved === "light" ? "light" : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 

@@ -28,7 +28,7 @@ function SidebarLeft({
           onClick={() => onTabChange("all")}
         >
           <span className="ig-logo">Letters</span>
-          <span className="xmas-logo-badge" aria-hidden="true">🎄 Noel</span>
+          <span className="xmas-logo-badge" aria-hidden="true">🧧 Tết 2027</span>
         </button>
 
         <nav className="ig-nav">

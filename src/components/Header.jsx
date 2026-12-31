@@ -10,7 +10,7 @@ function Header({
     <header className="ig-mobile-header">
       <div className="xmas-brand-inline">
         <span className="ig-logo">Letters</span>
-        <span className="xmas-logo-badge" aria-hidden="true">🎄</span>
+        <span className="xmas-logo-badge" aria-hidden="true">🧧</span>
       </div>
 
       <div className="ig-mobile-search">

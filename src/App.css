@@ -1396,3 +1396,307 @@ a.btn-primary {
     height: 155px;
   }
 }
+
+/* =====================================================================
+   TẾT 2027 • ĐINH NGỌ – Lớp giao diện lễ hội (giữ nguyên cấu trúc cũ)
+   ===================================================================== */
+:root {
+  --tet-crimson: #dc2626;
+  --tet-crimson-dark: #991b1b;
+  --tet-gold: #fbbf24;
+  --tet-gold-deep: #f59e0b;
+  --tet-blue: #2563eb;
+  --tet-blue-light: #60a5fa;
+  --brand-gradient: linear-gradient(135deg, #dc2626 0%, #ef4444 48%, #f59e0b 100%);
+  --hero-gradient: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 45%, #d97706 100%);
+  --nav-active-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --gold-cta: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  --ring-focus: 0 0 0 3px rgba(251, 191, 36, 0.35);
+}
+
+/* ---------- Chế độ Tối (Mặc định – phong cách ảnh mẫu Tết 2027) ---------- */
+[data-theme="dark"] {
+  --bg: #0c1020;
+  --surface: rgba(21, 26, 44, 0.90);
+  --surface-soft: rgba(30, 38, 62, 0.86);
+  --surface-hover: rgba(45, 56, 88, 0.92);
+  --border: rgba(251, 191, 36, 0.22);
+  --border-light: rgba(251, 191, 36, 0.14);
+  --text: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --muted: #94a3b8;
+  --ig-blue: #f87171;
+  --ig-blue-hover: #fbbf24;
+  --ig-blue-soft: rgba(37, 99, 235, 0.20);
+  --ig-hashtag: #60a5fa;
+  --ig-ring: linear-gradient(45deg, #dc2626 0%, #facc15 45%, #fb7185 80%, #f59e0b 100%);
+  --xmas-cover: linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #f59e0b 100%);
+  --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.36);
+  --shadow-hover: 0 12px 34px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(251, 191, 36, 0.28);
+}
+
+[data-theme="dark"] body {
+  background-color: #0c1020;
+  background-image:
+    linear-gradient(180deg, rgba(12, 16, 32, 0.78) 0%, rgba(12, 16, 32, 0.88) 46%, rgba(12, 16, 32, 0.95) 100%),
+    radial-gradient(900px 520px at 8% 0%, rgba(185, 28, 28, 0.32), transparent 62%),
+    radial-gradient(900px 520px at 92% 0%, rgba(245, 158, 11, 0.22), transparent 62%),
+    url("./assets/tet2027-banner.jpg");
+  background-size: cover, auto, auto, cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+/* ---------- Chế độ Sáng (Ấm áp sắc Xuân) ---------- */
+[data-theme="light"] {
+  --bg: #fff8ef;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-soft: #fff2e0;
+  --surface-hover: #fde8cd;
+  --border: rgba(217, 119, 6, 0.24);
+  --border-light: rgba(217, 119, 6, 0.14);
+  --text: #271512;
+  --text-secondary: #4a251c;
+  --muted: #7c564b;
+  --ig-blue: #c81e1e;
+  --ig-blue-hover: #991b1b;
+  --ig-blue-soft: rgba(37, 99, 235, 0.11);
+  --ig-hashtag: #1d4ed8;
+  --ig-ring: linear-gradient(45deg, #dc2626 0%, #f59e0b 50%, #fb7185 100%);
+  --xmas-cover: linear-gradient(135deg, #991b1b 0%, #dc2626 52%, #f59e0b 100%);
+}
+
+[data-theme="light"] body {
+  background-color: #fff8ef;
+  background-image:
+    radial-gradient(900px 500px at 0% 0%, rgba(251, 113, 133, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(251, 191, 36, 0.22), transparent 60%),
+    radial-gradient(800px 500px at 50% 100%, rgba(220, 38, 38, 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ---------- Dải trang trí trên cùng (Đỏ - Vàng Kim Tết) ---------- */
+.xmas-garland-bar {
+  background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 20%, #fbbf24 50%, #dc2626 80%, #7f1d1d 100%);
+  box-shadow: 0 2px 12px rgba(251, 191, 36, 0.4);
+}
+
+.xmas-logo-badge {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(245, 158, 11, 0.28));
+  color: #fde047;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+}
+
+[data-theme="light"] .xmas-logo-badge {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(245, 158, 11, 0.2));
+  color: #991b1b;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+/* ---------- Sidebar trái (Xanh hoàng gia active pill như ảnh mẫu) ---------- */
+.ig-sidebar {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-right: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.ig-logo {
+  background: linear-gradient(90deg, #fde68a 0%, #f59e0b 55%, #fb7185 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .ig-logo {
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 55%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ig-nav-item.active {
+  background: var(--nav-active-gradient);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.38);
+}
+
+.ig-nav-item.active::before {
+  display: none;
+}
+
+.ig-nav-item.active .ig-nav-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ---------- Header mobile ---------- */
+.ig-mobile-header {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---------- Thanh menu React Router (Navigation) ---------- */
+.nav {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.nav-link.active,
+.nav-link.active:hover {
+  background: var(--nav-active-gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+}
+
+/* ---------- Hero Banner Tết 2027 (ảnh minh họa nền) ---------- */
+.home-hero {
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), 0 0 26px rgba(220, 38, 38, 0.22);
+  min-height: 210px;
+}
+
+.home-hero::after {
+  content: none;
+}
+
+.home-hero-kicker {
+  background: rgba(153, 27, 27, 0.72);
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  color: #fef08a;
+  backdrop-filter: blur(6px);
+}
+
+.home-hero h1 {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero h1 span {
+  background: linear-gradient(90deg, #fef08a, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-hero p {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hero-btn-light {
+  background: var(--gold-cta);
+  color: #450a0a;
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.36);
+}
+
+.hero-btn-light:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
+}
+
+.home-hero-stats div {
+  background: rgba(12, 16, 32, 0.56);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  backdrop-filter: blur(8px);
+}
+
+.home-hero-stats strong {
+  color: #fde047;
+}
+
+/* ---------- Card, Hashtag xanh & nút Tham gia/Xem bài ---------- */
+.card,
+.ig-post,
+.ig-stories {
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.ig-post:hover {
+  border-color: rgba(251, 191, 36, 0.36);
+}
+
+.ig-hashtag {
+  background: rgba(37, 99, 235, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  font-weight: 700;
+}
+
+[data-theme="light"] .ig-hashtag {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.ig-hashtag:hover {
+  background: rgba(37, 99, 235, 0.34);
+}
+
+.ig-follow-pill {
+  background: var(--nav-active-gradient);
+  color: #ffffff;
+  border: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.ig-follow-pill:hover {
+  filter: brightness(1.08);
+}
+
+.ig-follow-pill.active {
+  background: var(--gold-cta);
+  color: #450a0a;
+}
+
+.ig-my-profile-card {
+  overflow: hidden;
+  border-color: var(--border);
+}
+
+.ig-my-profile-cover {
+  background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 52%, #f59e0b 100%);
+}
+
+.ig-profile-banner-card::before {
+  background: linear-gradient(90deg, #dc2626 0%, #fbbf24 50%, #dc2626 100%);
+}
+
+.dev-profile-cover {
+  background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 52%, #f59e0b 100%);
+}
+
+.dev-badge {
+  background: rgba(12, 16, 32, 0.55);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  color: #fef08a;
+}
+
+.ig-topic-chip.active {
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.22);
+}
+
+/* ---------- Nút chọn chế độ bản đồ ---------- */
+.map-style-btn.active {
+  background: var(--nav-active-gradient);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+/* ---------- Hoa đào / hoa mai rơi nhẹ ---------- */
+.snowflake {
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
+}
+
+/* ---------- Toast ---------- */
+.toast-pill {
+  background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%);
+  border: 1px solid rgba(254, 240, 138, 0.5);
+  color: #fff;
+}

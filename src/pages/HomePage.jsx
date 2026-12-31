@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import StoryBar from "../components/StoryBar";
 import NewsFeed from "../components/NewsFeed";
+import tetBanner from "../assets/tet2027-banner.jpg";
 
 export default function HomePage({
   posts,
@@ -43,16 +44,21 @@ export default function HomePage({
 
   return (
     <section aria-label="Trang chủ" className="page-section">
-      <div className="home-hero">
+      <div
+        className="home-hero"
+        style={{
+          backgroundImage: `linear-gradient(110deg, rgba(12, 16, 32, 0.80) 0%, rgba(153, 27, 27, 0.42) 55%, rgba(12, 16, 32, 0.62) 100%), url(${tetBanner})`,
+        }}
+      >
         <div className="home-hero-glow" aria-hidden="true" />
         <div className="home-hero-content">
-          <span className="home-hero-kicker">✨ Letters Social Mini 5.0</span>
+          <span className="home-hero-kicker">🧧 Tết 2027 • Đinh Ngọ</span>
           <h1>
-            Xin chào, <span>{currentUser.name}</span> 👋
+            Xin chào, <span>{currentUser.name}</span> ✨
           </h1>
           <p>
-            Chia sẻ khoảnh khắc, kết nối bạn bè trong lớp và khám phá những điều
-            thú vị mỗi ngày.
+            Vạn sự như ý · An khang thịnh vượng — Chia sẻ khoảnh khắc đầu xuân
+            cùng bạn bè.
           </p>
           <div className="home-hero-actions">
             <Link to="/create" className="hero-btn hero-btn-light">

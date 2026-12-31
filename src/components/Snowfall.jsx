@@ -5,7 +5,7 @@ const FLAKES = Array.from({ length: 24 }, (_, i) => ({
   duration: `${8 + (i % 6) * 2.2}s`,
   delay: `-${(i * 1.3) % 12}s`,
   opacity: 0.35 + (i % 4) * 0.14,
-  symbol: i % 3 === 0 ? "❄" : i % 3 === 1 ? "❅" : "•",
+  symbol: i % 4 === 0 ? "🌸" : i % 4 === 1 ? "🌼" : i % 4 === 2 ? "✨" : "🧧",
 }));
 
 function Snowfall() {
