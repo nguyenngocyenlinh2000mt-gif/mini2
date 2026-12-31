@@ -1852,3 +1852,210 @@ a.btn-primary {
     justify-content: flex-start;
   }
 }
+
+/* =====================================================================
+   HERO BANNER ĐỘNG (Carousel + Pan/Zoom nền + Shimmer + Marquee)
+   ===================================================================== */
+@keyframes heroBgPan {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(-2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes heroShimmer {
+  0% {
+    transform: translateX(-130%) skewX(-22deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes heroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 24px 0;
+  overflow: hidden;
+  min-height: 186px;
+}
+
+.home-hero-bg {
+  position: absolute;
+  inset: -6%;
+  background-size: cover;
+  background-position: center 35%;
+  animation: heroBgPan 18s ease-in-out infinite;
+  transition: background-position 0.9s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-hero-glow {
+  z-index: 1;
+  overflow: hidden;
+}
+
+.home-hero-glow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(254, 240, 138, 0.2) 50%,
+    transparent 100%
+  );
+  animation: heroShimmer 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.home-hero-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+
+.home-hero-slide {
+  animation: heroSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-hero-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.home-hero-controls-row .home-hero-actions {
+  margin-top: 0;
+}
+
+.home-hero-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-hero-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.home-hero-dot:hover {
+  background: rgba(254, 240, 138, 0.72);
+}
+
+.home-hero-dot.active {
+  width: 24px;
+  background: linear-gradient(90deg, #fde047, #f59e0b);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+}
+
+.home-hero-marquee {
+  position: relative;
+  z-index: 2;
+  margin: 0 -24px;
+  padding: 7px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(
+    90deg,
+    rgba(127, 29, 29, 0.82) 0%,
+    rgba(153, 27, 27, 0.76) 50%,
+    rgba(127, 29, 29, 0.82) 100%
+  );
+  border-top: 1px solid rgba(251, 191, 36, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.home-hero-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  width: max-content;
+  animation: heroMarquee 22s linear infinite;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fef08a;
+  letter-spacing: 0.02em;
+}
+
+.home-hero:hover .home-hero-marquee-track,
+.home-hero:hover .home-hero-bg {
+  animation-play-state: paused;
+}
+
+.home-hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1120px) {
+  .home-hero-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-hero {
+    padding: 18px 16px 0;
+  }
+
+  .home-hero-marquee {
+    margin: 0 -16px;
+  }
+
+  .home-hero-controls-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

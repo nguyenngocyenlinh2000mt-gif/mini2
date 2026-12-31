@@ -1,7 +1,16 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import StoryBar from "../components/StoryBar";
 import NewsFeed from "../components/NewsFeed";
 import tetBanner from "../assets/tet2027-banner.jpg";
+
+const MARQUEE_WISHES = [
+  "🧧 Chúc Mừng Năm Mới 2027 • Đinh Ngọ",
+  "✨ Vạn Sự Như Ý • An Khang Thịnh Vượng",
+  "🏮 Học Tập Tấn Tới • Vạn Điều May Mắn",
+  "🌸 Letters Social Mini 5.0",
+  "🎆 Chào Đón Xuân Sang Rực Rỡ Cùng Bạn Bè",
+];
 
 export default function HomePage({
   posts,
@@ -41,46 +50,127 @@ export default function HomePage({
   onSelectAuthor,
 }) {
   const likedCount = posts.filter((p) => p.liked).length;
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const slides = [
+    {
+      kicker: "🧧 Tết 2027 • Đinh Ngọ",
+      titlePrefix: "Xin chào, ",
+      titleHighlight: currentUser.name,
+      titleSuffix: " ✨",
+      subtitle:
+        "Vạn sự như ý · An khang thịnh vượng — Chia sẻ khoảnh khắc đầu xuân cùng bạn bè.",
+      bgPosition: "center 35%",
+    },
+    {
+      kicker: "🎆 Xuân Sum Vầy 2027",
+      titlePrefix: "Kết nối & ",
+      titleHighlight: "Chia sẻ khoảnh khắc",
+      titleSuffix: " 🎉",
+      subtitle:
+        "Đăng ảnh, cảm xúc và lưu giữ những kỷ niệm rực rỡ đầu năm mới cùng cả lớp.",
+      bgPosition: "center 55%",
+    },
+    {
+      kicker: "🗺️ Du Xuân Khám Phá",
+      titlePrefix: "Check-in ",
+      titleHighlight: "Bản đồ Tết 2027",
+      titleSuffix: " 📍",
+      subtitle:
+        "Xem bản đồ vệ tinh, lấy địa chỉ cụ thể và đính kèm vị trí vào từng bài viết.",
+      bgPosition: "center 20%",
+    },
+  ];
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % 3);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const currentSlide = slides[slideIndex];
 
   return (
     <section aria-label="Trang chủ" className="page-section">
       <div
         className="home-hero"
-        style={{
-          backgroundImage: `linear-gradient(110deg, rgba(12, 16, 32, 0.80) 0%, rgba(153, 27, 27, 0.42) 55%, rgba(12, 16, 32, 0.62) 100%), url(${tetBanner})`,
-        }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
       >
+        <div
+          className="home-hero-bg"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `linear-gradient(110deg, rgba(12, 16, 32, 0.80) 0%, rgba(153, 27, 27, 0.42) 55%, rgba(12, 16, 32, 0.62) 100%), url(${tetBanner})`,
+            backgroundPosition: currentSlide.bgPosition,
+          }}
+        />
         <div className="home-hero-glow" aria-hidden="true" />
-        <div className="home-hero-content">
-          <span className="home-hero-kicker">🧧 Tết 2027 • Đinh Ngọ</span>
-          <h1>
-            Xin chào, <span>{currentUser.name}</span> ✨
-          </h1>
-          <p>
-            Vạn sự như ý · An khang thịnh vượng — Chia sẻ khoảnh khắc đầu xuân
-            cùng bạn bè.
-          </p>
-          <div className="home-hero-actions">
-            <Link to="/create" className="hero-btn hero-btn-light">
-              ✍️ Viết bài mới
-            </Link>
-            <Link to="/map" className="hero-btn hero-btn-ghost">
-              📍 Khám phá bản đồ
-            </Link>
+
+        <div className="home-hero-main">
+          <div className="home-hero-content">
+            <div key={slideIndex} className="home-hero-slide">
+              <span className="home-hero-kicker">{currentSlide.kicker}</span>
+              <h1>
+                {currentSlide.titlePrefix}
+                <span>{currentSlide.titleHighlight}</span>
+                {currentSlide.titleSuffix}
+              </h1>
+              <p>{currentSlide.subtitle}</p>
+            </div>
+
+            <div className="home-hero-controls-row">
+              <div className="home-hero-actions">
+                <Link to="/create" className="hero-btn hero-btn-light">
+                  ✍️ Viết bài mới
+                </Link>
+                <Link to="/map" className="hero-btn hero-btn-ghost">
+                  📍 Khám phá bản đồ
+                </Link>
+              </div>
+
+              <div className="home-hero-dots" role="tablist" aria-label="Chọn banner">
+                {slides.map((s, idx) => (
+                  <button
+                    key={s.kicker}
+                    type="button"
+                    role="tab"
+                    aria-selected={slideIndex === idx}
+                    aria-label={`Slide ${idx + 1}: ${s.kicker}`}
+                    className={`home-hero-dot ${slideIndex === idx ? "active" : ""}`}
+                    onClick={() => setSlideIndex(idx)}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="home-hero-stats">
+            <div>
+              <strong>{posts.length}</strong>
+              <span>Bài viết</span>
+            </div>
+            <div>
+              <strong>{stories.length}</strong>
+              <span>Tin mới</span>
+            </div>
+            <div>
+              <strong>{likedCount}</strong>
+              <span>Đã thích</span>
+            </div>
           </div>
         </div>
-        <div className="home-hero-stats">
-          <div>
-            <strong>{posts.length}</strong>
-            <span>Bài viết</span>
-          </div>
-          <div>
-            <strong>{stories.length}</strong>
-            <span>Tin mới</span>
-          </div>
-          <div>
-            <strong>{likedCount}</strong>
-            <span>Đã thích</span>
+
+        <div className="home-hero-marquee" aria-hidden="true">
+          <div className="home-hero-marquee-track">
+            {[...MARQUEE_WISHES, ...MARQUEE_WISHES].map((wish, idx) => (
+              <span key={`${wish}-${idx}`} className="home-hero-marquee-item">
+                {wish}
+              </span>
+            ))}
           </div>
         </div>
       </div>
