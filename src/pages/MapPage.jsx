@@ -29,17 +29,6 @@ export default function MapPage({ selectedLocation, onChooseLocation }) {
 
       {point ? (
         <div className="map-detail-card">
-          {point.previewUrl && (
-            <div className="map-preview-wrap">
-              <img
-                className="map-preview-img"
-                src={point.previewUrl}
-                alt={point.placeName || "Ảnh vị trí bản đồ"}
-              />
-              <span className="map-preview-badge">🛰️ Ảnh vị trí đã chọn</span>
-            </div>
-          )}
-
           <div className="map-address-full">
             <strong>📍 Địa chỉ cụ thể</strong>
             <p>{point.placeName || "Đang lấy địa chỉ cụ thể..."}</p>

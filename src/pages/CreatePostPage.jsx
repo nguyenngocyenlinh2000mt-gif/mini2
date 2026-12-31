@@ -21,13 +21,6 @@ export default function CreatePostPage({
 
       {selectedLocation && (
         <div className="card attached-location-banner">
-          {selectedLocation.previewUrl && (
-            <img
-              className="attached-location-thumb"
-              src={selectedLocation.previewUrl}
-              alt={selectedLocation.placeName || "Ảnh vị trí"}
-            />
-          )}
           <span className="attached-location-text">
             📍 Vị trí sẽ đính kèm bài đăng:{" "}
             {selectedLocation.placeName

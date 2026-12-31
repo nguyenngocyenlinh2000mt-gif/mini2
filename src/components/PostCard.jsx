@@ -261,14 +261,6 @@ function PostCard({
 
         {post.location && (
           <div className="post-location-card">
-            {post.location.previewUrl && (
-              <img
-                className="post-location-thumb"
-                src={post.location.previewUrl}
-                alt={post.location.placeName || "Ảnh vị trí bài đăng"}
-                loading="lazy"
-              />
-            )}
             <div className="post-location-text">
               <strong>
                 📍 {post.location.placeName || "Vị trí đính kèm"}
