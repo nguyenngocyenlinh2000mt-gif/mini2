@@ -260,12 +260,24 @@ function PostCard({
         </div>
 
         {post.location && (
-          <p className="post-location-badge">
-            📍 Có vị trí đính kèm:{" "}
-            {post.location.placeName
-              ? `${post.location.placeName} (${post.location.lat.toFixed(5)}, ${post.location.lng.toFixed(5)})`
-              : `${post.location.lat.toFixed(5)}, ${post.location.lng.toFixed(5)}`}
-          </p>
+          <div className="post-location-card">
+            {post.location.previewUrl && (
+              <img
+                className="post-location-thumb"
+                src={post.location.previewUrl}
+                alt={post.location.placeName || "Ảnh vị trí bài đăng"}
+                loading="lazy"
+              />
+            )}
+            <div className="post-location-text">
+              <strong>
+                📍 {post.location.placeName || "Vị trí đính kèm"}
+              </strong>
+              <span>
+                {post.location.lat.toFixed(5)}, {post.location.lng.toFixed(5)}
+              </span>
+            </div>
+          </div>
         )}
 
         {post.attachments && post.attachments.length > 0 && (
