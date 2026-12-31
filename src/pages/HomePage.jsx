@@ -104,7 +104,7 @@ export default function HomePage({
           className="home-hero-bg"
           aria-hidden="true"
           style={{
-            backgroundImage: `linear-gradient(110deg, rgba(12, 16, 32, 0.80) 0%, rgba(153, 27, 27, 0.42) 55%, rgba(12, 16, 32, 0.62) 100%), url(${tetBanner})`,
+            backgroundImage: `linear-gradient(110deg, rgba(12, 16, 32, 0.46) 0%, rgba(153, 27, 27, 0.20) 55%, rgba(12, 16, 32, 0.28) 100%), url(${tetBanner})`,
             backgroundPosition: currentSlide.bgPosition,
           }}
         />

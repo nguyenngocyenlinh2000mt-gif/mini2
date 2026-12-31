@@ -1438,9 +1438,9 @@ a.btn-primary {
 [data-theme="dark"] body {
   background-color: #0c1020;
   background-image:
-    linear-gradient(180deg, rgba(12, 16, 32, 0.78) 0%, rgba(12, 16, 32, 0.88) 46%, rgba(12, 16, 32, 0.95) 100%),
-    radial-gradient(900px 520px at 8% 0%, rgba(185, 28, 28, 0.32), transparent 62%),
-    radial-gradient(900px 520px at 92% 0%, rgba(245, 158, 11, 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(12, 16, 32, 0.34) 0%, rgba(12, 16, 32, 0.44) 46%, rgba(12, 16, 32, 0.54) 100%),
+    radial-gradient(900px 520px at 8% 0%, rgba(185, 28, 28, 0.24), transparent 62%),
+    radial-gradient(900px 520px at 92% 0%, rgba(245, 158, 11, 0.20), transparent 62%),
     url("./assets/tet2027-banner.jpg");
   background-size: cover, auto, auto, cover;
   background-position: center top;
@@ -1915,6 +1915,7 @@ a.btn-primary {
   inset: -6%;
   background-size: cover;
   background-position: center 35%;
+  filter: brightness(1.35) saturate(1.1);
   animation: heroBgPan 18s ease-in-out infinite;
   transition: background-position 0.9s ease;
   pointer-events: none;
